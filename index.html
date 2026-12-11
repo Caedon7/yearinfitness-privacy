@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Year in Fitness – Privacy Policy</title>
+  <meta name="description" content="How the Year in Fitness iPhone app handles your Health data, Party summaries and music logins.">
+  <style>
+    :root { color-scheme: light dark; --fg: #1c1c1e; --muted: #5c5c63; --bg: #ffffff; --accent: #c81e52; --rule: #e5e5ea; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #f2f2f7; --muted: #a1a1a8; --bg: #111113; --rule: #2c2c2e; --accent: #ff6b93; } }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .25rem; }
+    h2 { font-size: 1.25rem; margin: 2.5rem 0 .5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+    h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; }
+    p, li { max-width: 40rem; }
+    .meta { color: var(--muted); margin: 0 0 2rem; }
+    .summary { border-left: 4px solid var(--accent); padding: .25rem 0 .25rem 1rem; }
+    a { color: var(--accent); }
+    table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+    th, td { text-align: left; vertical-align: top; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--rule); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Year in Fitness Privacy Policy</h1>
+  <!-- Before publishing: replace the date and the contact email below. -->
+  <p class="meta">Effective <time datetime="2026-12-11">December 11, 2026</time></p>
+
+  <div class="summary">
+    <p><strong>The short version.</strong> Your Year in Fitness is worked out on your iPhone. Your Apple Health data never leaves your phone. The only fitness data we ever store is the summary you choose to share when you join a Party, and we delete it after 90 days. We don't sell your data, show ads, or track you across apps.</p>
+  </div>
+
+  <p>This policy covers the Year in Fitness iPhone app ("the app", "we", "us"). It explains what the app reads, what (if anything) leaves your phone, where it goes and how long it is kept.</p>
+
+  <h2>Apple Health data</h2>
+  <p>With your permission, the app reads workouts, steps, walking and running distance, flights climbed, active energy, VO2 max and resting heart rate from Apple Health for the calendar year you're viewing. It uses them only to build your Year in Fitness.</p>
+  <ul>
+    <li>All of this is processed on your iPhone. Raw Apple Health data is never uploaded to our servers or to anyone else.</li>
+    <li>The app never writes to Apple Health.</li>
+    <li>Health data is never used for advertising or marketing and is never shared with data brokers.</li>
+    <li>You can turn access off at any time in Settings &gt; Health &gt; Data Access &amp; Devices &gt; Year in Fitness.</li>
+  </ul>
+
+  <h2>COROS</h2>
+  <p>If you connect COROS, you sign in with your COROS account and the app fetches your workouts directly from COROS's official service on your phone. Your COROS workouts and sign-in never pass through our servers. Your Year in Fitness is computed on your phone, the same as for Apple Health. COROS's own handling of your data is covered by <a href="https://www.coros.com/privacy">COROS's privacy policy</a>. You can disconnect COROS in the app's settings.</p>
+
+  <h2>Garmin</h2>
+  <p>If you connect Garmin directly, you sign in with Apple and authorise Garmin Connect to send us your workouts. Garmin requires this to go through a server, so:</p>
+  <ul>
+    <li>Garmin sends new workouts to our server (hosted on Supabase, see below), where they wait in a queue for your phone.</li>
+    <li>When you open the app, your phone downloads the queued workouts and the server deletes them straight away. Workouts wait on the server only until your phone fetches them.</li>
+    <li>The authorization Garmin gives us is stored on our server so it can receive your workouts. You can revoke it at any time in Garmin Connect or by disconnecting Garmin in the app.</li>
+    <li>Your Year in Fitness is computed on your phone, never on the server.</li>
+  </ul>
+  <p>Garmin's own handling of your data is covered by <a href="https://www.garmin.com/privacy/">Garmin's privacy policy</a>.</p>
+
+  <h2>Parties and Sign in with Apple</h2>
+  <p>You can use the app on your own without an account. You're asked to Sign in with Apple only when you first host or join a Party (or connect Garmin).</p>
+  <h3>What is stored</h3>
+  <table>
+    <tr><th>Data</th><th>Why</th><th>How long</th></tr>
+    <tr><td>Your Apple account identifier, plus the name and email Apple shares with us (you can choose to hide your email)</td><td>To know who you are across Parties</td><td>Until you ask us to delete your account</td></tr>
+    <tr><td>Your display name and profile photo, if you set them</td><td>Shown to other members of your Parties</td><td>Until you change them or delete your account</td></tr>
+    <tr><td>Your Party summary: computed stats (such as total workouts, workout time, active calories, active days, longest streak, VO2 max and per-sport totals and records), Attributes, Character, Tier and Badges</td><td>For Showdown and Spotlight Cards in that Party</td><td>90 days after the Party is created, or sooner if the Host deletes the Party</td></tr>
+    <tr><td>The Party itself: its code, calendar year, members and the events of the session (such as which Card was shown)</td><td>To run the Party live and let members rewatch it</td><td>90 days, or sooner if the Host deletes it</td></tr>
+  </table>
+  <p>Your Party summary is uploaded only when you join a Party. It never contains raw workouts, routes, heart-rate samples or other raw Health data. Only members of that Party can read it.</p>
+
+  <h3>Where it's stored</h3>
+  <p>We use <a href="https://supabase.com/privacy">Supabase</a> to host our database, sign-in and live Party sessions. Data is encrypted in transit and at rest. Every table has access rules so that a Party's summaries and events can be read only by that Party's members. The data is not end-to-end encrypted, which is why we only ever upload computed summaries.</p>
+
+  <h2>Music</h2>
+  <p>Music is optional. If you skip it, the app plays a curated set of tracks.</p>
+  <ul>
+    <li><strong>Apple Music:</strong> if you allow it, the app reads your heavy rotation through Apple's MusicKit to pick your soundtrack.</li>
+    <li><strong>Spotify:</strong> if you log in to Spotify, the app reads your top tracks of the year (the <code>user-top-read</code> permission only). The app does not post to Spotify or change your account. Spotify's login token is kept in your iPhone's Keychain so later launches don't ask again.</li>
+  </ul>
+  <p>Your listening data is used only on your phone to choose and order songs. It is not uploaded to our servers or shared with other Party members. To find each song's 30-second preview, the app looks it up in the Apple Music catalog by its recording code (ISRC), so Apple sees those lookups. You can disconnect either service at any time in the app's Settings; for Spotify you can also remove access at <a href="https://www.spotify.com/account/apps/">spotify.com/account/apps</a>.</p>
+
+  <h2>Images you export</h2>
+  <p>Card and summary images you export are created on your phone and saved to Photos or shared only where you choose. They contain no music.</p>
+
+  <h2>Content we download</h2>
+  <p>The app downloads the text for Fun Facts from our server so we can refresh it without an app update. This download doesn't include any of your data.</p>
+
+  <h2>What we don't do</h2>
+  <ul>
+    <li>We don't sell or rent your data.</li>
+    <li>We don't show ads or include advertising or tracking SDKs, and we don't track you across other companies' apps or websites.</li>
+    <li>We don't use Health data for anything other than building your Year in Fitness.</li>
+  </ul>
+
+  <h2>Deleting your data</h2>
+  <ul>
+    <li><strong>On your phone:</strong> deleting the app removes everything it stored locally.</li>
+    <li><strong>A Party:</strong> the Host can delete a Party at any time, which removes its summaries and events. Otherwise it is deleted automatically after 90 days.</li>
+    <li><strong>Your account:</strong> email us (below) and we'll delete your account, profile and any Party summaries within 30 days.</li>
+    <li><strong>Garmin:</strong> disconnecting Garmin deletes any workouts still waiting in your queue and our Garmin authorization.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>The app isn't directed at children under 13 and we don't knowingly collect their data.</p>
+
+  <h2>Changes</h2>
+  <p>If we change this policy we'll update this page and the effective date above. If a change affects what leaves your phone, we'll tell you in the app first.</p>
+
+  <h2>Contact</h2>
+  <p>Questions or deletion requests: <a href="mailto:caedon@theallans.com">caedon@theallans.com</a></p>
+</main>
+</body>
+</html>
